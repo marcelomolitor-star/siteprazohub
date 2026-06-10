@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrazoHub | Gestão Inteligente de Prazos Processuais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06101e;--card:rgba(255,255,255,.065);--line:rgba(255,255,255,.12);--text:#f7f9ff;--muted:#bac8dc;--gold:#d9aa4e;--gold2:#f4d68d;--blue:#5b8cff;--green:#31d0aa;--red:#ff5d73;--shadow:0 28px 70px rgba(0,0,0,.32);--container:1240px}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Inter,sans-serif;background:radial-gradient(circle at 8% 0%,rgba(217,170,78,.18),transparent 28%),radial-gradient(circle at 92% 10%,rgba(91,140,255,.16),transparent 26%),linear-gradient(180deg,#050c18 0%,#06101e 100%);color:var(--text);line-height:1.65;overflow-x:hidden}a{text-decoration:none;color:inherit}.container{width:min(100% - 32px,var(--container));margin:0 auto}
+.header{position:fixed;inset:0 0 auto 0;z-index:1000;background:rgba(5,12,22,.78);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}.header-inner{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:18px}.logo{display:flex;align-items:center;gap:13px;font-size:1.25rem;font-weight:900;letter-spacing:-.04em}.logo-mark{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#181104}.nav{display:flex;gap:20px;color:var(--muted);font-size:.92rem;font-weight:800}.nav a:hover{color:#fff}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:999px;border:1px solid transparent;font-weight:900;transition:.25s}.btn:hover{transform:translateY(-2px)}.btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#181104}.btn-outline{background:rgba(255,255,255,.05);border-color:var(--line);color:#fff}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,9,17,.96),rgba(6,15,27,.84),rgba(6,15,27,.52)),radial-gradient(circle at 18% 30%,rgba(217,170,78,.25),transparent 30%),radial-gradient(circle at 80% 22%,rgba(91,140,255,.22),transparent 28%)}.hero-inner{position:relative;z-index:1;padding:140px 0 80px;max-width:1040px}.kicker{display:inline-flex;padding:10px 18px;margin-bottom:22px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);color:#dce7f8;font-size:.82rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase}h1{font-family:"Cormorant Garamond",serif;font-size:clamp(4.2rem,8vw,7.4rem);line-height:.88;letter-spacing:-.055em;font-weight:700}.accent{color:var(--gold2)}.hero-text{margin-top:24px;max-width:860px;color:#dce5f3;font-size:1.12rem;line-height:1.95}.hero-actions{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}.hero-stats{margin-top:38px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stat{padding:22px;border-radius:22px;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px)}.stat strong{display:block;font-size:1.45rem;font-weight:900}.stat span{display:block;margin-top:8px;color:#cbd7e8;font-size:.94rem}
+section{padding:96px 0}.section-alt{background:linear-gradient(180deg,rgba(255,255,255,.027),rgba(255,255,255,0));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.section-head{max-width:980px;margin-bottom:44px}.section-tag{display:inline-block;margin-bottom:14px;color:var(--gold2);font-size:.8rem;font-weight:900;letter-spacing:.22em;text-transform:uppercase}.section-title{font-family:"Cormorant Garamond",serif;font-size:clamp(2.7rem,5vw,4.9rem);line-height:.96;letter-spacing:-.045em;font-weight:700}.section-subtitle{margin-top:18px;color:var(--muted);line-height:1.95;font-size:1.05rem}.grid{display:grid;gap:24px}.grid-2{grid-template-columns:repeat(2,1fr)}.grid-3{grid-template-columns:repeat(3,1fr)}.grid-4{grid-template-columns:repeat(4,1fr)}.card{padding:32px;border-radius:30px;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.045));border:1px solid var(--line);box-shadow:var(--shadow);transition:.25s}.card:hover{transform:translateY(-5px);border-color:rgba(244,214,141,.25)}.icon{width:62px;height:62px;border-radius:20px;display:grid;place-items:center;margin-bottom:22px;background:rgba(217,170,78,.14);color:var(--gold2);font-size:1.55rem;border:1px solid rgba(217,170,78,.18)}.card h3{font-size:1.52rem;line-height:1.08;letter-spacing:-.04em;font-weight:900}.card p,.card li{margin-top:13px;color:var(--muted);line-height:1.85}.card ul{padding-left:20px;margin-top:10px}.price{font-size:2.7rem;font-weight:900;letter-spacing:-.06em}.price span{color:var(--gold2)}.badge{display:inline-flex;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--gold2);font-size:.78rem;font-weight:900;letter-spacing:.10em;text-transform:uppercase;margin-bottom:18px}
+.timeline{display:grid;gap:18px}.timeline-item{display:grid;grid-template-columns:80px 1fr;gap:18px;padding:24px;border-radius:26px;background:rgba(255,255,255,.055);border:1px solid var(--line);box-shadow:var(--shadow)}.number{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#17120a;font-weight:900;font-size:1.15rem}.timeline-item h3{font-size:1.42rem;font-weight:900;letter-spacing:-.035em}.timeline-item p{margin-top:8px;color:var(--muted);line-height:1.85}.compare{width:100%;border-collapse:collapse;overflow:hidden;border-radius:24px;background:rgba(255,255,255,.04);box-shadow:var(--shadow)}.compare th,.compare td{padding:18px;text-align:left;border-bottom:1px solid var(--line);color:#dce5f3}.compare th{color:var(--gold2);font-size:.82rem;text-transform:uppercase;letter-spacing:.12em}.prototype{border-radius:34px;overflow:hidden;background:#07111f;border:1px solid var(--line);box-shadow:var(--shadow)}.proto-top{height:58px;display:flex;align-items:center;gap:10px;padding:0 22px;background:rgba(255,255,255,.06);border-bottom:1px solid var(--line)}.dot{width:13px;height:13px;border-radius:50%;background:var(--red)}.dot:nth-child(2){background:var(--gold)}.dot:nth-child(3){background:var(--green)}.proto-body{padding:28px}.proto-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}.table{width:100%;border-collapse:collapse;border-radius:20px;overflow:hidden}.table th,.table td{padding:16px;text-align:left;border-bottom:1px solid var(--line);color:#dbe4f3}.table th{color:var(--gold2);font-size:.85rem;text-transform:uppercase;letter-spacing:.12em}.status{display:inline-flex;padding:7px 12px;border-radius:999px;background:rgba(49,208,170,.14);color:#d7fff7;font-size:.82rem;font-weight:900}.final-box{padding:40px;border-radius:34px;background:linear-gradient(135deg,rgba(217,170,78,.15),rgba(91,140,255,.14));border:1px solid var(--line);box-shadow:var(--shadow)}.final-box h2{font-family:"Cormorant Garamond",serif;font-size:clamp(2.7rem,5vw,4.7rem);line-height:.95;letter-spacing:-.045em}.final-box p{margin-top:18px;color:#dbe4f3;line-height:1.95;font-size:1.05rem;max-width:980px}.footer{padding:36px 0 46px;border-top:1px solid var(--line);background:rgba(2,7,14,.72);color:var(--muted)}.footer-inner{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap}.reveal{opacity:0;transform:translateY(24px);transition:.75s}.reveal.active{opacity:1;transform:translateY(0)}
+@media(max-width:1120px){.grid-4,.hero-stats{grid-template-columns:repeat(2,1fr)}.grid-3,.proto-grid{grid-template-columns:1fr 1fr}}@media(max-width:860px){.nav,.header-inner>.btn{display:none}.hero-stats,.grid-2,.grid-3,.grid-4,.proto-grid{grid-template-columns:1fr}.timeline-item{grid-template-columns:1fr}.hero-inner{padding:122px 0 64px}section{padding:76px 0}.card,.final-box{padding:26px}.compare{font-size:.88rem}}@media(max-width:540px){h1{font-size:3.65rem}.hero-actions .btn{width:100%}.compare th,.compare td{padding:12px}}
+</style>
+
+<style>
+#viabilidade .grid-4{
+  align-items:stretch;
+}
+
+#viabilidade .card{
+  position:relative;
+  overflow:hidden;
+  min-height:280px;
+  padding:34px 32px;
+  background:
+    radial-gradient(circle at 85% 0%, rgba(244,214,141,.16), transparent 34%),
+    linear-gradient(145deg, rgba(20,32,55,.96), rgba(8,16,31,.96));
+  border:1px solid rgba(244,214,141,.16);
+  box-shadow:
+    0 28px 70px rgba(0,0,0,.34),
+    inset 0 1px 0 rgba(255,255,255,.05);
+}
+
+#viabilidade .card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:4px;
+  background:linear-gradient(90deg, var(--gold), var(--gold2));
+}
+
+#viabilidade .card:hover{
+  transform:translateY(-8px);
+  box-shadow:
+    0 34px 80px rgba(0,0,0,.45),
+    0 0 36px rgba(217,170,78,.14);
+}
+
+#viabilidade .price{
+  font-size:clamp(2.4rem,4vw,3.5rem);
+  line-height:1;
+  margin-bottom:18px;
+  letter-spacing:-.06em;
+}
+
+#viabilidade .card h3{
+  font-size:1.15rem;
+  text-transform:uppercase;
+  letter-spacing:-.03em;
+  margin-bottom:12px;
+}
+
+#viabilidade .card p{
+  font-size:1rem;
+  line-height:1.75;
+}
+
+.finance-note{
+  margin-top:26px;
+  padding:26px 30px;
+  border-radius:26px;
+  background:linear-gradient(135deg, rgba(217,170,78,.12), rgba(91,140,255,.10));
+  border:1px solid rgba(244,214,141,.16);
+  box-shadow:var(--shadow);
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+}
+
+.finance-note div{
+  padding:14px 0;
+}
+
+.finance-note strong{
+  display:block;
+  color:var(--gold2);
+  font-size:1.35rem;
+  font-weight:900;
+  letter-spacing:-.04em;
+}
+
+.finance-note span{
+  display:block;
+  margin-top:6px;
+  color:var(--muted);
+  font-size:.92rem;
+}
+
+@media(max-width:900px){
+  .finance-note{grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:540px){
+  .finance-note{grid-template-columns:1fr}
+}
+</style>
+
+</head>
+<body>
+<header class="header"><div class="container header-inner"><a href="#inicio" class="logo"><span class="logo-mark">⏱️</span><span>PrazoHub</span></a><nav class="nav"><a href="#problema">Problema</a><a href="#solucao">Solução</a><a href="#mercado">Mercado</a><a href="#viabilidade">Viabilidade</a><a href="#roadmap">Roadmap</a><a href="#faq">Dúvidas</a></nav><a href="#viabilidade" class="btn btn-primary">Ver viabilidade</a></div></header>
+<main>
+<section class="hero" id="inicio"><div class="container"><div class="hero-inner"><span class="kicker">Transformação Digital Aplicada ao Direito</span><h1>PrazoHub: controle de prazos processuais com <span class="accent">baixo custo</span> e validação humana.</h1><p class="hero-text">Uma solução digital de apoio ao gerenciamento de prazos processuais, implementada por meio de extensão integrada aos sistemas Projudi/PJe, com dashboard próprio e foco exclusivo na organização dos vencimentos.</p><div class="hero-actions"><a href="#solucao" class="btn btn-primary">Conhecer a solução</a><a href="#viabilidade" class="btn btn-outline">Ver números do projeto</a></div><div class="hero-stats"><div class="stat"><strong>R$ 99,90/ano</strong><span>menos de R$ 8,50/mês</span></div><div class="stat"><strong>120 usuários</strong><span>projeção com 10% de adesão</span></div><div class="stat"><strong>R$ 11.988</strong><span>receita anual projetada</span></div><div class="stat"><strong>64 usuários</strong><span>ponto de equilíbrio</span></div></div></div></div></section>
+<section id="problema"><div class="container"><div class="section-head reveal"><span class="section-tag">O problema</span><h2 class="section-title">Prazos processuais ainda são controlados de forma manual e descentralizada.</h2><p class="section-subtitle">O controle de prazos ainda é realizado, em grande parte, por agendas, planilhas, anotações paralelas e conferência individual de movimentações.</p></div><div class="grid grid-4"><article class="card reveal"><div class="icon">📒</div><h3>Agendas</h3><p>Ferramentas genéricas não foram pensadas para a rotina processual.</p></article><article class="card reveal"><div class="icon">📊</div><h3>Planilhas</h3><p>Exigem alimentação manual e dificultam acompanhamento centralizado.</p></article><article class="card reveal"><div class="icon">⚠️</div><h3>Risco de perda</h3><p>A perda de prazo pode gerar prejuízo jurídico e operacional.</p></article><article class="card reveal"><div class="icon">🔁</div><h3>Retrabalho</h3><p>Conferências repetitivas reduzem produtividade e aumentam falhas humanas.</p></article></div></div></section>
+<section class="section-alt" id="oportunidade"><div class="container"><div class="section-head reveal"><span class="section-tag">Oportunidade</span><h2 class="section-title">A solução escolhida apresentou melhor equilíbrio entre impacto e viabilidade.</h2><p class="section-subtitle">Foram analisadas alternativas como agendamento automático, leitor de publicações, chatbot jurídico, tradutor de juridiquês e simulador de prazos processuais. A solução escolhida foi o PrazoHub.</p></div><div class="grid grid-3"><article class="card reveal"><div class="icon">🎯</div><h3>Relevância</h3><p>Resolve um problema real do setor jurídico.</p></article><article class="card reveal"><div class="icon">📈</div><h3>Impacto</h3><p>Reduz retrabalho e melhora a organização.</p></article><article class="card reveal"><div class="icon">🧩</div><h3>Viabilidade</h3><p>Baixo custo e implementação por extensão de navegador.</p></article></div></div></section>
+<section id="mercado"><div class="container"><div class="section-head reveal"><span class="section-tag">Benchmark de mercado</span><h2 class="section-title">PrazoHub não concorre como sistema completo. Ele foca no essencial.</h2><p class="section-subtitle">Soluções tradicionais como Astrea, ADVBOX e Projuris oferecem gestão jurídica completa, com maior complexidade e custos superiores. O PrazoHub foi concebido para quem precisa apenas controlar prazos com simplicidade.</p></div><div class="grid grid-2"><article class="card reveal"><span class="badge">Soluções tradicionais</span><h3>Gestão jurídica completa</h3><ul><li>maior complexidade;</li><li>implantação mais robusta;</li><li>custos médios entre R$ 100 e R$ 400/mês;</li><li>abrangência além do controle de prazos.</li></ul></article><article class="card reveal"><span class="badge">PrazoHub</span><h3>Foco exclusivo em prazos</h3><ul><li>instalação simples;</li><li>operação local;</li><li>baixa curva de aprendizado;</li><li>licença anual de R$ 99,90.</li></ul></article></div></div></section>
+<section class="section-alt" id="solucao"><div class="container"><div class="section-head reveal"><span class="section-tag">Solução proposta</span><h2 class="section-title">O que é o PrazoHub?</h2><p class="section-subtitle">O PrazoHub identifica movimentações relevantes, sugere informações de prazo, permite validação pelo usuário e armazena os dados em um dashboard próprio.</p></div><div class="grid grid-3"><article class="card reveal"><div class="icon">🔎</div><h3>Identifica</h3><p>Reconhece movimentações relevantes no processo eletrônico.</p></article><article class="card reveal"><div class="icon">✅</div><h3>Valida</h3><p>O profissional confirma as informações antes do registro.</p></article><article class="card reveal"><div class="icon">🖥️</div><h3>Organiza</h3><p>Os prazos ficam centralizados em dashboard visual.</p></article></div></div></section>
+<section id="funcionamento"><div class="container"><div class="section-head reveal"><span class="section-tag">Funcionamento</span><h2 class="section-title">Fluxo objetivo, com segurança jurídica preservada.</h2></div><div class="timeline"><div class="timeline-item reveal"><div class="number">1</div><div><h3>Usuário acessa o processo</h3><p>A solução atua integrada ao ambiente processual eletrônico.</p></div></div><div class="timeline-item reveal"><div class="number">2</div><div><h3>A solução identifica dados relevantes</h3><p>Movimentações e possíveis informações de prazo são sugeridas.</p></div></div><div class="timeline-item reveal"><div class="number">3</div><div><h3>Usuário confirma os dados</h3><p>A validação humana permanece obrigatória.</p></div></div><div class="timeline-item reveal"><div class="number">4</div><div><h3>Prazo salvo no dashboard</h3><p>O sistema passa a monitorar vencimentos e status.</p></div></div></div></div></section>
+<section class="section-alt" id="prototipo"><div class="container"><div class="section-head reveal"><span class="section-tag">Protótipo</span><h2 class="section-title">Dashboard PrazoHub.</h2><p class="section-subtitle">Visualização de vencimentos, controle de status, filtros, pesquisa, exportação CSV e consulta rápida.</p></div><div class="prototype reveal"><div class="proto-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><strong style="margin-left:10px;color:#dbe4f3">PrazoHub Dashboard</strong></div><div class="proto-body"><div class="proto-grid"><div><table class="table"><thead><tr><th>Processo</th><th>Prazo</th><th>Status</th></tr></thead><tbody><tr><td>0001234-00</td><td>12/06</td><td><span class="status">Em aberto</span></td></tr><tr><td>0005678-11</td><td>18/06</td><td><span class="status">Validado</span></td></tr><tr><td>0009812-45</td><td>25/06</td><td><span class="status">Monitorado</span></td></tr></tbody></table></div><div class="card" style="box-shadow:none"><h3>Consulta rápida</h3><p>Filtros por vencimento, status, número do processo e exportação de dados para CSV.</p><p style="margin-top:20px"><span class="status">Validação humana ativa</span></p></div></div></div></div></div></section>
+<section id="beneficios"><div class="container"><div class="section-head reveal"><span class="section-tag">Benefícios</span><h2 class="section-title">Organização, produtividade e redução de falhas humanas.</h2></div><div class="grid grid-2"><article class="card reveal"><h3>Operacionais</h3><ul><li>redução de retrabalho;</li><li>centralização de informações;</li><li>organização processual;</li><li>controle visual dos vencimentos.</li></ul></article><article class="card reveal"><h3>Estratégicos</h3><ul><li>apoio à transformação digital;</li><li>aumento da produtividade;</li><li>redução de falhas humanas;</li><li>possibilidade de evolução futura com inteligência artificial.</li></ul></article></div></div></section>
+
+<section class="section-alt" id="viabilidade">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">Viabilidade financeira</span>
+      <h2 class="section-title">Acessível para o usuário e sustentável para o projeto.</h2>
+      <p class="section-subtitle">A Subseção da OAB de Campo Mourão congrega mais de 1.200 advogados ativos. Com adesão conservadora de 10%, a projeção considera 120 usuários.</p>
+    </div>
+
+    <div class="grid grid-4">
+      <article class="card reveal">
+        <div class="price"><span>R$ 4.500</span></div>
+        <h3>Investimento inicial</h3>
+        <p>Desenvolvimento, dashboard, testes e identidade visual.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="price"><span>R$ 150/mês</span></div>
+        <h3>Custo operacional</h3>
+        <p>Manutenção, atualizações e correções de compatibilidade.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="price"><span>R$ 99,90/ano</span></div>
+        <h3>Licença anual</h3>
+        <p>Menos de R$ 8,50 por mês e cerca de R$ 0,27 por dia.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="price"><span>64 usuários</span></div>
+        <h3>Ponto de equilíbrio</h3>
+        <p>A partir deste volume, o projeto recupera seus custos.</p>
+      </article>
+    </div>
+
+    <div class="finance-note reveal">
+      <div>
+        <strong>R$ 11.988</strong>
+        <span>Receita anual projetada</span>
+      </div>
+      <div>
+        <strong>R$ 5.688</strong>
+        <span>Lucro líquido no 1º ano</span>
+      </div>
+      <div>
+        <strong>R$ 10.188</strong>
+        <span>Lucro líquido no 2º ano</span>
+      </div>
+      <div>
+        <strong>85%</strong>
+        <span>Margem estimada após CAPEX</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="comparativo"><div class="container"><div class="section-head reveal"><span class="section-tag">Comparativo</span><h2 class="section-title">PrazoHub é cerca de 12 a 48 vezes mais barato.</h2><p class="section-subtitle">Comparação entre softwares jurídicos completos e a proposta focada do PrazoHub.</p></div><table class="compare reveal"><thead><tr><th>Característica</th><th>Softwares jurídicos</th><th>PrazoHub</th></tr></thead><tbody><tr><td>Controle de prazos</td><td>Sim</td><td>Sim</td></tr><tr><td>Implantação</td><td>Complexa</td><td>Simples</td></tr><tr><td>Mensalidade</td><td>R$ 100 a R$ 400/mês</td><td>R$ 99,90/ano</td></tr><tr><td>Operação local</td><td>Nem sempre</td><td>Sim</td></tr><tr><td>Foco</td><td>Gestão completa</td><td>Prazos</td></tr></tbody></table></div></section>
+<section class="section-alt" id="economia"><div class="container"><div class="section-head reveal"><span class="section-tag">Projeção econômica</span><h2 class="section-title">Com 10% de adesão, o investimento é recuperado no 1º ano.</h2></div><div class="grid grid-3"><article class="card reveal"><div class="price"><span>R$ 11.988</span></div><h3>Receita anual</h3><p>120 usuários x R$ 99,90 por ano.</p></article><article class="card reveal"><div class="price"><span>R$ 5.688</span></div><h3>Lucro líquido no 1º ano</h3><p>Considerando CAPEX e OPEX anual.</p></article><article class="card reveal"><div class="price"><span>R$ 10.188</span></div><h3>Lucro no 2º ano</h3><p>Após recuperação do investimento inicial.</p></article></div><div class="grid grid-2" style="margin-top:24px"><article class="card reveal"><h3>Margem estimada no 2º ano</h3><p><strong style="font-size:2rem;color:var(--gold2)">85%</strong><br>Com permanência apenas dos custos operacionais.</p></article><article class="card reveal"><h3>Crescimento do lucro</h3><p><strong style="font-size:2rem;color:var(--gold2)">79%</strong><br>Em relação ao lucro líquido estimado no primeiro ano.</p></article></div></div></section>
+<section id="resultados"><div class="container"><div class="section-head reveal"><span class="section-tag">Resultados esperados</span><h2 class="section-title">Antes e depois do PrazoHub.</h2></div><div class="grid grid-4"><article class="card reveal"><h3>Controle manual</h3><p>De alto para baixo.</p></article><article class="card reveal"><h3>Organização</h3><p>De baixa para alta.</p></article><article class="card reveal"><h3>Produtividade</h3><p>De moderada para elevada.</p></article><article class="card reveal"><h3>Risco de esquecimento</h3><p>De médio/alto para baixo.</p></article></div></div></section>
+<section class="section-alt" id="roadmap"><div class="container"><div class="section-head reveal"><span class="section-tag">Possibilidades de Evolução</span><h2 class="section-title">Evolução planejada da solução.</h2></div><div class="timeline"><div class="timeline-item reveal"><div class="number">1.0</div><div><h3>Dashboard, filtros e exportação CSV</h3><p>Base funcional do produto para controle visual dos prazos.</p></div></div><div class="timeline-item reveal"><div class="number">2.0</div><div><h3>Alertas automáticos e notificações</h3><p>Maior apoio ao acompanhamento dos vencimentos.</p></div></div><div class="timeline-item reveal"><div class="number">3.0</div><div><h3>Integração com agendas</h3><p>Conexão futura com calendários utilizados pelo profissional.</p></div></div><div class="timeline-item reveal"><div class="number">4.0</div><div><h3>Inteligência artificial</h3><p>Evolução para apoio mais avançado à organização dos prazos.</p></div></div></div></div></section>
+<section id="faq"><div class="container"><div class="section-head reveal"><span class="section-tag">Dúvidas frequentes</span><h2 class="section-title">Perguntas frequentes.</h2></div><div class="grid grid-3"><article class="card reveal"><h3>Por que não usar uma agenda comum?</h3><p>Porque o PrazoHub centraliza os prazos processuais em um ambiente específico para a atividade jurídica, permitindo organização, acompanhamento e consulta de forma mais eficiente.</p></article><article class="card reveal"><h3>Por que não usar Astrea, ADVBOX ou Projuris?</h3><p>Essas plataformas são sistemas completos de gestão jurídica, com maior complexidade e custos superiores. O PrazoHub é focado exclusivamente no gerenciamento de prazos.</p></article><article class="card reveal"><h3>O sistema calcula prazos automaticamente?</h3><p>Não. Ele auxilia na identificação e organização, mas a validação permanece sob responsabilidade do profissional, preservando a segurança jurídica.</p></article></div></div></section>
+<section class="section-alt" id="conclusao"><div class="container"><div class="final-box reveal"><span class="section-tag">Conclusão</span><h2>O PrazoHub não substitui o profissional do Direito; ele potencializa sua atuação.</h2><p>O PrazoHub torna o controle de prazos processuais mais seguro, organizado e eficiente, contribuindo para a modernização da prática jurídica por meio da transformação digital.</p><p>Com baixo custo de implantação, fácil utilização e viabilidade econômica comprovada, a solução otimiza a gestão dos prazos sem substituir a análise humana, fortalecendo organização, controle e segurança.</p></div></div></section>
+</main><footer class="footer"><div class="container footer-inner"><div><strong>PrazoHub</strong><br>Gestão Inteligente de Prazos Processuais</div><div>Guilherme • Melissa • Marcelo • Vanessa</div></div></footer>
+<script>const reveals=document.querySelectorAll('.reveal');function revealOnScroll(){reveals.forEach(el=>{if(el.getBoundingClientRect().top<window.innerHeight-80)el.classList.add('active')})}window.addEventListener('scroll',revealOnScroll);revealOnScroll();</script>
+</body></html>
